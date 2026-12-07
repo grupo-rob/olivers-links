@@ -73,6 +73,14 @@ h2.sec small{font:600 12px var(--f-body);color:var(--muted);letter-spacing:.06em
 .semmus{font:600 12.5px/1.3 var(--f-body);color:var(--muted)}
 .drive:hover{filter:brightness(1.1)}
 .drive:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* banco de stories */
+.bs{border-top:1px solid var(--line);padding:16px 0;display:grid;gap:8px}
+.bs h3{margin:0;font:600 17px/1.3 var(--f-body)}
+.bs .meta{font:600 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.bs ol{margin:0;padding-left:20px;font-size:14.5px;line-height:1.5}
+.bs ol li{margin:2px 0}
+.bs p{margin:0;font-size:14px;color:var(--muted)}
+.bs code{font-size:13px;background:var(--soft);padding:1px 5px}
 /* posts detalhados */
 .post{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:24px 0;border-top:1px solid var(--line)}
 .date b{display:block;font:400 2.4rem/1 var(--f-display);font-variant-numeric:tabular-nums}
@@ -138,6 +146,10 @@ details.done summary{cursor:pointer;color:var(--muted);font-size:14px;padding:8p
 
   <h2 class="sec" id="mockup">Mockup do feed <small id="mock-n"></small></h2>
   <div class="igfeed" id="igfeed"></div>
+
+  <h2 class="sec" id="banco">Banco de stories <small id="banco-n"></small></h2>
+  <p class="info">Sequências prontas que dá pra repostar quando precisar de stories. Ficam de fora as que só valem pra uma data (Natal, comunicados).</p>
+  <div id="bancolist"></div>
 </div>
 
 <script type="application/json" id="dados">{
@@ -1042,7 +1054,78 @@ details.done summary{cursor:pointer;color:var(--muted);font-size:14px;padding:8p
    "tag": "Não esquecer"
   }
  ],
- "versao": "0712zc"
+ "versao": "0712zd",
+ "stories": [
+  {
+   "title": "Segunda não precisa ser chata",
+   "quando": "Segunda-feira",
+   "telas": "5 telas (3 vídeos + 2 fotos)",
+   "usado": "postado em 07/12",
+   "pasta": "stories-segunda",
+   "roteiro": [
+    "Vídeo: caixa abrindo com a Banana na Neve · “Segunda-feira? Não precisa ser chata.”",
+    "Foto: fatia puxando queijo · “A gente sabe o poder que uma boa pizza tem.”",
+    "Vídeo: pizza salgada na caixa · “Hoje o jantar já tá resolvido. Peça pelo link ↓”",
+    "Vídeo: pizza doce servida no rodízio · “E quem disse que segunda não é dia de rodízio? Em dezembro, pode tudo.”",
+    "Foto: mesa cheia de pizzas · “E aí, hoje vai de quê? Delivery pelo link ou rodízio nas lojas com salão.”"
+   ],
+   "como": "sticker de link na tela 3 e enquete DELIVERY · RODÍZIO na tela 5. Música em alta nos vídeos. Fora de dezembro, trocar “Em dezembro, pode tudo” na tela 4."
+  },
+  {
+   "title": "Sextou · Hoje vai de quê?",
+   "quando": "Sexta-feira",
+   "telas": "3 telas (fotos)",
+   "pasta": "stories-sextou (arquivos OLV_Stories_Sextou)",
+   "roteiro": [
+    "Fatia puxando queijo · “SEXTOU · e é dia de pizza!”",
+    "Metade pizza salgada, metade pizza doce · “Hoje vai de quê?”",
+    "Amigos dividindo pizza · “A pizza de sexta já tá te esperando. PEÇA AGORA pelo link ↓”"
+   ],
+   "como": "enquete SALGADA / DOCE no meio da tela 2 e sticker de link na tela 3."
+  },
+  {
+   "title": "Sábado de chuva · Roteiro de hoje",
+   "quando": "Sábado (dia de chuva)",
+   "telas": "3 telas (fotos)",
+   "pasta": "stories-sextou (arquivos OLV_Stories_Sabado)",
+   "roteiro": [
+    "“SÁBADO DE CHUVA · Roteiro de hoje:” ✓ Acordar tarde ✓ Ouvir a chuva",
+    "Itens anteriores riscados · ✓ Coberta ✓ Série no sofá",
+    "“Pizza. O item do roteiro que a chuva não cancela.”"
+   ],
+   "como": "sem link nem enquete; música na tela 1 se quiser. Existe uma versão de sol (praia e água de coco) que o Aussie refaz rapidinho."
+  },
+  {
+   "title": "Copa · Madrugada",
+   "quando": "Sexta ou sábado à noite · só Copa",
+   "telas": "1 tela",
+   "pasta": "copa-criativos (OLV-COPA_Madrugada_Estatico_Stories9x16)",
+   "roteiro": [
+    "“Sexta, 2h da manhã em Copa. Bateu a fome?” · “A gente entrega até as 4h na sexta e no sábado.” · Peça agora"
+   ],
+   "como": "sticker de link do delivery de Copa. Só em sexta ou sábado, e conferir se o horário continua valendo."
+  },
+  {
+   "title": "Copa · Sem sair de casa",
+   "quando": "Qualquer dia · só Copa",
+   "telas": "1 tela",
+   "pasta": "copa-criativos (OLV-COPA_SemSairDeCasa_Estatico_Stories9x16)",
+   "roteiro": [
+    "“Pizza artesanal em Copa sem sair de casa.” · “Entrega todo dia a partir das 17h20.” · Peça agora"
+   ],
+   "como": "sticker de link do delivery de Copa. Conferir se o horário continua valendo."
+  },
+  {
+   "title": "Copa · Qual posto é você?",
+   "quando": "Fim de semana de praia · só Copa",
+   "telas": "1 tela",
+   "pasta": "copa-criativos (OLV-COPA_QualPosto_Estatico_Stories9x16)",
+   "roteiro": [
+    "“Qual posto é você?” · do Posto 1 (Leme) ao Posto 6 · “A gente leva até você.”"
+   ],
+   "como": "enquete ou caixinha pra pessoa responder o posto, mais o sticker de link."
+  }
+ ]
 }</script>
 <script>
 const D = JSON.parse(document.getElementById("dados").textContent);
@@ -1115,6 +1198,15 @@ const ordem = noFeed.map((p,i) => [parseInt(p.day,10)||0, i, p]).sort((a,b) => b
 el("mock-n").textContent = ordem.length + " posts · do mais recente pro mais antigo";
 el("igfeed").innerHTML = ordem.map(p => { const img = p.imgs && p.imgs.length ? p.imgs[0][0] : "";
   return `<span class="q" title="${esc(p.day)}/12 · ${esc(p.title)}"${img ? ` style="background-image:url('${esc(img)}${V}')"` : ""}></span>`; }).join("");
+const BS = D.stories || [];
+el("banco-n").textContent = BS.length + " sequências prontas";
+el("bancolist").innerHTML = BS.map(s => `<div class="bs">
+  <span class="meta">${esc(s.quando)} · ${esc(s.telas)}${s.usado ? " · " + esc(s.usado) : ""}</span>
+  <h3>${esc(s.title)}</h3>
+  <ol>${s.roteiro.map(r => `<li>${esc(r)}</li>`).join("")}</ol>
+  ${s.como ? `<p><b>Na hora de postar:</b> ${esc(s.como)}</p>` : ""}
+  <p>Arquivos: <code>SEVEN7/${esc(s.pasta)}</code></p>
+</div>`).join("");
 document.querySelectorAll(".copy").forEach(btn => btn.addEventListener("click", () => {
   const c = document.getElementById(btn.dataset.c);
   const ok = () => { const t = btn.textContent; btn.textContent = "Copiado"; setTimeout(() => btn.textContent = t, 2000); };
