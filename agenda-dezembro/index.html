@@ -70,6 +70,7 @@ h2.sec small{font:600 12px var(--f-body);color:var(--muted);letter-spacing:.06em
 .igfeed{max-width:540px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:var(--bg)}
 .igfeed .q{aspect-ratio:1/1;background:#d9d6d0 center/cover no-repeat;display:block}
 .drive{display:inline-block;font:600 13px/1 var(--f-body);padding:8px 12px;border-radius:8px;background:var(--accent);color:var(--bg);text-decoration:none}
+.semmus{font:600 12.5px/1.3 var(--f-body);color:var(--muted)}
 .drive:hover{filter:brightness(1.1)}
 .drive:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* posts detalhados */
@@ -956,7 +957,7 @@ details.done summary{cursor:pointer;color:var(--muted);font-size:14px;padding:8p
    "tag": "Não esquecer"
   }
  ],
- "versao": "0712e"
+ "versao": "0712f"
 }</script>
 <script>
 const D = JSON.parse(document.getElementById("dados").textContent);
@@ -1007,7 +1008,7 @@ const bloco = (p, id) => `<div class="post" id="${id}">
   <div class="date"><b>${esc(p.day)}</b><span>${esc(p.wd)} · dez</span><i>${esc(p.when)}</i></div>
   <div class="body">
     <h3>${esc(p.title)}</h3>
-    <div class="row">${pill(p.status, p.label)} ${issueLink(p)} ${p.drive ? `<a class="drive" href="${esc(p.drive)}" target="_blank" rel="noopener">▶ Ver vídeo no Drive</a>` : ""}</div>
+    <div class="row">${pill(p.status, p.label)} ${issueLink(p)} ${p.drive ? `<a class="drive" href="${esc(p.drive)}" target="_blank" rel="noopener">▶ Ver vídeo no Drive</a> <span class="semmus">🔇 Sem música: a trilha em alta entra na hora de subir</span>` : ""}</div>
     ${p.info ? `<p class="info">${p.info}</p>` : ""}
     ${p.imgs && p.imgs.length ? `<div class="strip">${p.imgs.map(([s,a]) => `<img src="${esc(s)}${V}" alt="${esc(a)}" loading="lazy">`).join("")}</div>` : (p.noart ? `<div class="noart">${esc(p.noart)}</div>` : "")}
     ${p.cap ? `<div class="cap" id="cap-${id}">${esc(p.cap)}</div><button class="copy" data-c="cap-${id}" type="button">Copiar legenda</button>` : ""}
