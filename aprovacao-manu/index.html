@@ -1,0 +1,209 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Ok final · Feed de dezembro · Øliver's</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=Geist:wght@400;500;600&display=swap">
+<style>
+/* Painel fixo do feed. O conteúdo vem do bloco JSON #dados no fim da página: para atualizar, edite só ele. */
+:root{
+  --bg:#F7F7F7; --surface:#FFFFFF; --ink:#1A1A1A; --muted:#6B6B6B; --line:#E4E2DE;
+  --accent:#603F2E; --soft:#F5F0E8;
+  --s-postado:#7A7A7A; --s-agendado:#1E7A46; --s-agendar:#9A6700; --s-aprovacao:#B0402A; --s-producao:#2F5DA8; --s-ideia:#6E4BA8;
+  --f-display:"Baskervville",Georgia,serif; --f-body:"Geist",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#000; --surface:#0E0E0E; --ink:#F2F2F2; --muted:#A8A8A8; --line:#232323; --accent:#C79A7F; --soft:#17110D;
+  --s-postado:#9A9A9A; --s-agendado:#5CC98A; --s-agendar:#E0B44C; --s-aprovacao:#F08A6E; --s-producao:#7FA8F0; --s-ideia:#B79AF0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#000; --surface:#0E0E0E; --ink:#F2F2F2; --muted:#A8A8A8; --line:#232323; --accent:#C79A7F; --soft:#17110D;
+  --s-postado:#9A9A9A; --s-agendado:#5CC98A; --s-agendar:#E0B44C; --s-aprovacao:#F08A6E; --s-producao:#7FA8F0; --s-ideia:#B79AF0; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body)}
+a{color:var(--accent)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:36px 72px}
+h1{font:400 clamp(2rem,3vw + 1rem,2.9rem)/1.08 var(--f-display);margin:0 0 6px}
+.lead{color:var(--muted);margin:0 0 26px;font-size:15px}
+h2.sec{font:400 1.7rem/1.1 var(--f-display);margin:44px 0 14px;display:flex;align-items:baseline;gap:10px}
+h2.sec small{font:600 12px var(--f-body);color:var(--muted);letter-spacing:.06em}
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.kpi{background:var(--surface);border:1px solid var(--line);padding:14px 14px 12px;text-decoration:none;color:inherit;border-top:3px solid var(--c)}
+.kpi b{display:block;font:400 2.3rem/1 var(--f-display);font-variant-numeric:tabular-nums}
+.kpi span{font:600 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+/* status */
+.pill{display:inline-block;font:600 11px/1.2 var(--f-body);letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border:1px solid var(--c);color:var(--c)}
+[data-s="postado"]{--c:var(--s-postado)} [data-s="agendado"]{--c:var(--s-agendado)} [data-s="agendar"]{--c:var(--s-agendar)}
+[data-s="aprovacao"]{--c:var(--s-aprovacao)} [data-s="producao"]{--c:var(--s-producao)} [data-s="ideia"]{--c:var(--s-ideia)}
+/* próximos dias */
+.week{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.day{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--c);scroll-snap-align:start;text-decoration:none;color:inherit;display:flex;flex-direction:column;min-width:0}
+.day .d{padding:10px 12px 8px;display:flex;align-items:baseline;gap:6px}
+.day .d b{font:400 1.7rem/1 var(--f-display)}
+.day .d span{font:600 11px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.day .th{aspect-ratio:4/5;background:var(--soft) center/cover no-repeat;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;place-items:center;color:var(--muted);font-size:12px;text-align:center;padding:8px}
+.day .t{padding:10px 12px 12px;display:grid;gap:8px;font:600 13.5px/1.3 var(--f-body)}
+.day .t .pill{font-size:10px;justify-self:start}
+/* calendário */
+.calwd,.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.calwd div{font:600 11px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center;padding:2px 0 6px}
+.cell{background:var(--surface);border:1px solid var(--line);min-height:170px;padding:6px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.cell.fora{background:transparent;border:0}
+.cell.vazio{border:1.5px dashed var(--s-aprovacao);background:transparent}
+.cell .sem{margin:auto;font:600 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--s-aprovacao);text-align:center}
+.cell.passado{opacity:.5}
+.cell.hoje{outline:2px solid var(--accent);outline-offset:1px}
+.cell .n{font:400 1.35rem/1 var(--f-display);font-variant-numeric:tabular-nums;display:flex;justify-content:space-between;align-items:baseline}
+.cell .n small{font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.it{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-top:3px solid var(--c);background:var(--surface);min-width:0}
+.it .th{height:104px;background:color-mix(in srgb,var(--c) 12%,var(--surface)) center/cover no-repeat;display:grid;place-items:center;font-size:10.5px;color:var(--c);text-align:center;padding:4px}
+.it .th b{font-weight:700;letter-spacing:.02em}
+.multi .it .th{height:48px}
+.it .tt{font:600 11px/1.25 var(--f-body);padding:4px 5px 2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.it .st{display:block;font:600 9px/1.2 var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--c);padding:0 5px 5px}
+.it:focus-visible{outline:2px solid var(--accent)}
+@media (max-width:700px){.calwd,.cal{gap:3px}.cell{min-height:58px;padding:4px;gap:3px}.cell .n{font-size:1rem}.cell .n small{display:none}
+ .it{height:7px;border:0;background:var(--c)}.it .th,.it .tt,.it .st{display:none}.cell .sem{font-size:8px;letter-spacing:0}}
+/* mockup do feed */
+.igfeed{max-width:540px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:var(--bg)}
+.igfeed .q{aspect-ratio:1/1;background:#d9d6d0 center/cover no-repeat;display:block}
+.drive{display:inline-block;font:600 13px/1 var(--f-body);padding:8px 12px;border-radius:8px;background:var(--accent);color:var(--bg);text-decoration:none}
+.semmus{font:600 12.5px/1.3 var(--f-body);color:var(--muted)}
+.drive:hover{filter:brightness(1.1)}
+.drive:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* banco de stories */
+.bs{border-top:1px solid var(--line);padding:16px 0;display:grid;gap:8px}
+.bs h3{margin:0;font:600 17px/1.3 var(--f-body)}
+.bs .meta{font:600 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.bs ol{margin:0;padding-left:20px;font-size:14.5px;line-height:1.5}
+.bs ol li{margin:2px 0}
+.bs p{margin:0;font-size:14px;color:var(--muted)}
+.bs code{font-size:13px;background:var(--soft);padding:1px 5px}
+/* posts detalhados */
+.post{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:24px 0;border-top:1px solid var(--line)}
+.date b{display:block;font:400 2.4rem/1 var(--f-display);font-variant-numeric:tabular-nums}
+.date span{font:600 11px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.date i{display:block;font-style:normal;margin-top:6px;font-size:14px;color:var(--accent);font-weight:600}
+.body{min-width:0;display:grid;gap:12px}
+.body h3{font:600 18px/1.3 var(--f-body);margin:0}
+.body .pill{justify-self:start}
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.strip img{height:260px;width:auto;flex:none;scroll-snap-align:start;border:1px solid var(--line);background:var(--soft)}
+.noart{background:var(--soft);border:1px dashed var(--line);color:var(--muted);font-size:14px;padding:18px 16px}
+.info{margin:0;font-size:14.5px;color:var(--muted)}
+.info a,.lnk{color:var(--accent);font-weight:600}
+.cap{background:var(--surface);border:1px solid var(--line);padding:14px 16px;white-space:pre-wrap;font-size:14.5px;line-height:1.55}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.copy{font:600 13px/1 var(--f-body);padding:9px 14px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:8px;cursor:pointer}
+.copy:hover{background:var(--accent);border-color:var(--accent)}
+.copy:focus-visible,.kpi:focus-visible,.day:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* produção e ideias */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--c);padding:14px 16px;display:grid;gap:6px;align-content:start}
+.card h4{margin:0;font:600 15px/1.3 var(--f-body)}
+.card p{margin:0;font-size:14px;color:var(--muted)}
+.card .meta{font:600 11px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.alert{margin:22px 0 0;border:2px solid var(--s-aprovacao);background:var(--surface);padding:16px 18px;display:grid;gap:6px}
+.alert .meta{font:600 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--s-aprovacao)}
+.alert h4{margin:0;font:600 17px/1.3 var(--f-body)}
+.alert p{margin:0;font-size:14.5px;color:var(--muted)}
+/* postados */
+details.done{border-top:1px solid var(--line);padding-top:6px}
+details.done summary{cursor:pointer;color:var(--muted);font-size:14px;padding:8px 0}
+.empty{color:var(--muted);font-size:14px;margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis .kpi:first-child{grid-column:1/-1}}
+@media (max-width:640px){.post{grid-template-columns:1fr;gap:12px}.date b{display:inline;font-size:1.8rem;margin-right:8px}.strip img{height:220px}
+.week{grid-auto-columns:minmax(140px,46%)}}
+
+.okbox{font:600 13px var(--f-body);color:var(--muted);border:1px dashed var(--line);padding:10px 12px;justify-self:start}
+</style></head><body><div class="wrap">
+<h1>Ok final · feed de dezembro</h1>
+<p class="lead">Manu, estas são as 8 peças que ajustamos com o seu feedback de 07/12. Só falta o seu ok nelas. Os posts que você já tinha aprovado seguem agendados (agenda completa: <a href="../agenda-dezembro/">agenda de dezembro</a>). O carrossel das casas de Hogwarts (25) e os memes de fim de ano (27) ainda estão em produção e vêm depois.<br>Pode responder pelo número do dia: “ok” ou o ajuste que quiser.</p>
+<div class="post"><div class="date"><b>14</b><span>Seg · dez</span></div>
+<div class="body"><h3>Reels · Montagem da Pizza Marie</h3>
+<p class="info"><b>Seu feedback:</b> Gancho de texto antes da montagem<br><b>O que mudou:</b> Abre com “Essa pizza você só encontra na Øliver&#x27;s.” antes da montagem.</p>
+<div class="row"><a class="drive" href="https://drive.google.com/drive/folders/1n54e4r8pN1PRY8yR-9IGpAfV3nvdoQY0?usp=drive_link" target="_blank" rel="noopener">▶ Ver vídeo no Drive</a> <span class="semmus">🔇 Sem música: a trilha em alta entra na hora de subir</span></div>
+<div class="strip"><img src="../agenda-dezembro/img/marie-1.jpg?v=0712zd" alt="Gancho: Essa pizza você só encontra na Øliver&#x27;s." loading="lazy"><img src="../agenda-dezembro/img/marie-2.jpg?v=0712zd" alt="Molho de tomate" loading="lazy"><img src="../agenda-dezembro/img/marie-3.jpg?v=0712zd" alt="Calabresa e bacon" loading="lazy"><img src="../agenda-dezembro/img/marie-4.jpg?v=0712zd" alt="Cebola roxa" loading="lazy"><img src="../agenda-dezembro/img/marie-5.jpg?v=0712zd" alt="Direto pro forno" loading="lazy"><img src="../agenda-dezembro/img/marie-6.jpg?v=0712zd" alt="Fecho: sabor exclusivo" loading="lazy"></div>
+<div class="cap">Do molho ao forno: é assim que nasce a Pizza Marie.
+
+Calabresa, bacon e Catupiry Original, montada na hora. Sabor exclusivo Øliver&#x27;s. 🍕
+
+Peça pelo link da bio.
+
+#OliversPizza #pizza #PizzaLovers #AmoPizza</div>
+</div></div><div class="post"><div class="date"><b>16</b><span>Qua · dez</span></div>
+<div class="body"><h3>Carrossel · Presente de Natal pro namorado? Pizza de Rabanada</h3>
+<p class="info"><b>Seu feedback:</b> Ligar com presente de Natal e Pizza de Rabanada<br><b>O que mudou:</b> Virou presente de Natal com a Pizza de Rabanada, com a foto mais quente.</p>
+<div class="row"></div>
+<div class="strip"><img src="../agenda-dezembro/img/namorado-1.jpg?v=0712zd" alt="Ainda sem presente de Natal pro seu namorado???" loading="lazy"><img src="../agenda-dezembro/img/namorado-2.jpg?v=0712zd" alt="Pizza de Rabanada. O presente que ninguém troca." loading="lazy"></div>
+<div class="cap">Presente de Natal pro namorado? Resolvido. 🎄
+
+Pizza de Rabanada: rabanada, doce de leite e canela, só em dezembro. Peça pelo link da bio.
+
+#OliversPizza #PizzaDeRabanada #Natal #pizza</div>
+</div></div><div class="post"><div class="date"><b>17</b><span>Qui · dez</span></div>
+<div class="body"><h3>Reels · Meme &quot;come uma pensando em outra&quot;</h3>
+<p class="info"><b>Seu feedback:</b> Texto orgânico, centralizado, fonte básica com bordinha preta<br><b>O que mudou:</b> Texto no meio da tela, fonte básica com borda preta, e zoom no rosto.</p>
+<div class="row"><a class="drive" href="https://drive.google.com/drive/folders/1BCj_hGiCdvdkm5fp0K9923Gj_iOo0TNt?usp=drive_link" target="_blank" rel="noopener">▶ Ver vídeo no Drive</a> <span class="semmus">🔇 Sem música: a trilha em alta entra na hora de subir</span></div>
+<div class="strip"><img src="../agenda-dezembro/img/meme-1.jpg?v=0712zd" alt="Plano aberto" loading="lazy"><img src="../agenda-dezembro/img/meme-2.jpg?v=0712zd" alt="Zoom no rosto" loading="lazy"><img src="../agenda-dezembro/img/meme-3.jpg?v=0712zd" alt="Zoom na pizza do forno" loading="lazy"><img src="../agenda-dezembro/img/meme-4.jpg?v=0712zd" alt="Volta pro aberto" loading="lazy"></div>
+<div class="cap">Comendo uma, mas o coração já tá na que tá no forno. 👀
+
+#OliversPizza #memes #pizza #PizzaLovers</div>
+</div></div><div class="post"><div class="date"><b>19</b><span>Sáb · dez</span></div>
+<div class="body"><h3>Reels · POV: último sábado antes do Natal</h3>
+<p class="info"><b>Seu feedback:</b> Estética de meme, textos centralizados e menores (até 3 linhas)<br><b>O que mudou:</b> Mesma estética do meme, textos centralizados e curtos.</p>
+<div class="row"><a class="drive" href="https://drive.google.com/drive/folders/1fAwBu03j5YtMx0cIHqxp1YgLSByeFV7t?usp=drive_link" target="_blank" rel="noopener">▶ Ver vídeo no Drive</a> <span class="semmus">🔇 Sem música: a trilha em alta entra na hora de subir</span></div>
+<div class="strip"><img src="../agenda-dezembro/img/pov-1.jpg?v=0712zd" alt="POV: último sábado antes do Natal e você ainda não comprou nenhum presente." loading="lazy"><img src="../agenda-dezembro/img/pov-2.jpg?v=0712zd" alt="Montagem" loading="lazy"><img src="../agenda-dezembro/img/pov-3.jpg?v=0712zd" alt="Mas a pizza não faltará!" loading="lazy"></div>
+<div class="cap">Último sábado antes do Natal e a lista de presentes ainda tá em branco? Respira. 🎄
+
+Presente pode até faltar. Pizza, não. Peça pelo link da bio.
+
+#OliversPizza #Natal #pizza #PizzaLovers</div>
+</div></div><div class="post"><div class="date"><b>21</b><span>Seg · dez</span></div>
+<div class="body"><h3>Carrossel · Natal e Ano Novo: como cada loja funciona</h3>
+<p class="info"><b>Seu feedback:</b> Refazer com o funcionamento confirmado e foto de experiência nas lojas<br><b>O que mudou:</b> Horários que você confirmou, com fotos das lojas desfocadas ao fundo (salão, fogos, pizza), sem rosto de cliente.</p>
+<div class="row"></div>
+<div class="strip"><img src="../agenda-dezembro/img/horarios-1.jpg?v=0712zd" alt="Capa: Natal e Ano Novo na Øliver&#x27;s" loading="lazy"><img src="../agenda-dezembro/img/horarios-2.jpg?v=0712zd" alt="24 e 31/12: todas as lojas fechadas (exceção: Araruama no Réveillon)" loading="lazy"><img src="../agenda-dezembro/img/horarios-3.jpg?v=0712zd" alt="25/12 e 01/01: lojas abertas" loading="lazy"><img src="../agenda-dezembro/img/horarios-4.jpg?v=0712zd" alt="Delivery até mais tarde" loading="lazy"></div>
+<div class="cap">Natal e Ano Novo chegando! Arrasta pra ver como a sua Øliver&#x27;s funciona nas festas. 🎄
+
+24/12: só a Lapa abre.
+25/12: delivery em todas as lojas; rodízio e à la carte em Cabo Frio, Maricá e Araruama.
+26 a 30/12: tudo normal.
+31/12: virada especial em Araruama, com reserva.
+01/01: delivery em todas as lojas; salões abertos, menos Niterói e São Gonçalo.
+
+Salva pra não esquecer!
+
+#OliversPizza #Natal #reveillon2027 #pizza</div>
+</div></div><div class="post"><div class="date"><b>23</b><span>Qua · dez</span></div>
+<div class="body"><h3>Reels · Pizza de Rabanada · &quot;É MUITO importante que você aceite&quot;</h3>
+<p class="info"><b>Seu feedback:</b> Texto em estética de meme<br><b>O que mudou:</b> Texto em fonte básica com borda preta, no estilo meme.</p>
+<div class="row"><a class="drive" href="https://drive.google.com/drive/folders/1pa2AWyOp8qXzl5EEsbD-4O28DIJBEnTJ?usp=drive_link" target="_blank" rel="noopener">▶ Ver vídeo no Drive</a> <span class="semmus">🔇 Sem música: a trilha em alta entra na hora de subir</span></div>
+<div class="strip"><img src="../agenda-dezembro/img/aceite-1.jpg?v=0712zd" alt="Em algum momento alguém vai te convencer a experimentar uma Pizza de Rabanada…" loading="lazy"><img src="../agenda-dezembro/img/aceite-2.jpg?v=0712zd" alt="…e é MUITO importante que você aceite." loading="lazy"></div>
+<div class="cap">Fica o aviso: quando alguém te oferecer um pedaço de Pizza de Rabanada, aceita. 🎄
+
+Rabanada, doce de leite e canela, só em dezembro. Peça pelo link da bio.
+
+#OliversPizza #PizzaDeRabanada #Rabanada #Natal</div>
+</div></div><div class="post"><div class="date"><b>24</b><span>Qui · dez</span></div>
+<div class="body"><h3>Estático · Feliz Natal</h3>
+<p class="info"><b>Seu feedback:</b> Pizza de Rabanada + estética natalina, legenda com o funcionamento<br><b>O que mudou:</b> Pizza de Rabanada na mesa de Natal, com a legenda do funcionamento das lojas.</p>
+<div class="row"></div>
+<div class="strip"><img src="../agenda-dezembro/img/feliznatal-1.jpg?v=0712zd" alt="Feliz Natal, da nossa família para a sua · Pizza de Rabanada" loading="lazy"></div>
+<div class="cap">Feliz Natal, da nossa família para a sua! 🎄
+
+Hoje, só a Øliver&#x27;s Lapa está aberta. Amanhã, 25/12, estamos de volta em todas as lojas pra fechar o seu Natal com chave de ouro.
+
+#OliversPizza #Natal #PizzaDeRabanada #pizza</div>
+</div></div><div class="post"><div class="date"><b>26</b><span>Sáb · dez</span></div>
+<div class="body"><h3>Reels · Só 1% consegue pausar na hora certa (Pizza de Rabanada)</h3>
+<p class="info"><b>Seu feedback:</b> Trend do print no círculo (referência que você mandou)<br><b>O que mudou:</b> Versão final: pizza inteira no círculo, passagem rápida e em loop.</p>
+<div class="row"><a class="drive" href="https://drive.google.com/drive/folders/1foOt7R_c91dWjIZDzB22oHNOnYny7kmp?usp=drive_link" target="_blank" rel="noopener">▶ Ver vídeo no Drive</a> <span class="semmus">🔇 Sem música: a trilha em alta entra na hora de subir</span></div>
+<div class="strip"><img src="../agenda-dezembro/img/print-1.jpg?v=0712zd" alt="A pizza entrando rápido" loading="lazy"><img src="../agenda-dezembro/img/print-2.jpg?v=0712zd" alt="O frame certo: pizza dentro do círculo vermelho" loading="lazy"><img src="../agenda-dezembro/img/print-3.jpg?v=0712zd" alt="A pizza saindo" loading="lazy"></div>
+<div class="cap">Só 1% consegue pausar na hora certa! 🎯
+
+Tira print quando a Pizza de Rabanada encaixar no círculo vermelho. Conseguiu? Manda o print aqui nos comentários.
+
+#OliversPizza #PizzaDeRabanada #Natal #pizza</div>
+</div></div>
+</div></body></html>
