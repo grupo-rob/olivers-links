@@ -117,6 +117,22 @@ h2{font:900 clamp(28px,4.2vw,40px)/1.05 var(--f-display);letter-spacing:-.01em;m
 @media (max-width:620px){.post{grid-template-columns:1fr;gap:8px}.post .when b{display:inline;font-size:24px;margin-right:8px}.post .when span{display:inline}.strip img{height:190px}}
 footer{border-top:1px solid var(--line);margin-top:64px;padding-block:24px 48px;color:var(--muted);font-size:13px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* resultados da semana */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:18px}
+.kpi{background:var(--surface);border:1px solid var(--line);padding:16px 18px;border-radius:14px}
+.kpi b{display:block;font:700 26px/1.1 var(--f-display);color:var(--ink)}
+.kpi span{display:block;font-size:13px;color:var(--muted);margin-top:6px}
+.kpi i{font-style:normal;font-size:12.5px;font-weight:600}
+.kpi i.up{color:var(--ok)} .kpi i.down{color:var(--tbd)} .kpi i.eq{color:var(--muted)}
+.rank{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
+.rank th,.rank td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.rank th{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.rank td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rank th.n{text-align:right}
+.learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:18px}
+.learn .box{margin:0}
+@media (max-width:640px){.rank .hide{display:none}}
 </style>
 </head>
 <body>
@@ -269,9 +285,59 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding-block:24px 48px;
     <div class="fronts" id="fronts"></div>
     <p class="note"><span class="st ok">fechado</span> já decidido ou no ar · <span class="st wip">em fechamento</span> em produção ou aprovação · <span class="st tbd">a confirmar</span> depende de decisão (valores, datas ou parceiro)</p>
   </section>
+<!--INSIGHTS-->
+  <section class="sec" id="resultados">
+    <div class="kick">06 · Resultados da semana</div>
+    <h2>Instagram · 30/11 a 06/12</h2>
+    <p class="sub">Insights do perfil da Øliver's nos últimos 7 dias, comparados com a semana anterior (até 29/11). Fonte: painel do Instagram, 07/12.</p>
+    <div class="kpis">
+      <div class="kpi"><b>1,25 mi</b><span>visualizações</span><i class="down">−12,1%</i></div>
+      <div class="kpi"><b>542,8 mil</b><span>contas alcançadas</span><i class="down">−13,5%</i></div>
+      <div class="kpi"><b>961,8 mil</b><span>visualizações de não seguidores</span><i class="down">−14,1%</i></div>
+      <div class="kpi"><b>277,5 mil</b><span>visualizações de seguidores</span><i class="eq">estável</i></div>
+      <div class="kpi"><b>193.991</b><span>seguidores</span><i class="up">+646 líquidos (+1.214 novos)</i></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b>139 mil</b><span>visualizações em posts</span></div>
+      <div class="kpi"><b>106 mil</b><span>visualizações em stories</span></div>
+      <div class="kpi"><b>97 mil</b><span>visualizações em Reels</span></div>
+    </div>
+    <table class="rank">
+      <thead><tr><th>Conteúdo da semana</th><th class="n">Views</th><th class="n hide">Curtidas</th><th class="n">Coment.</th><th class="n">Envios</th></tr></thead>
+      <tbody>
+        <tr><td>"Escondemos R$35 neste vídeo"</td><td class="n">135 mil</td><td class="n hide">888</td><td class="n">228</td><td class="n">219</td></tr>
+        <tr><td>Comunicado de Cabo Frio (falta de energia)</td><td class="n">91 mil</td><td class="n hide">610</td><td class="n">74</td><td class="n">61</td></tr>
+        <tr><td>"O grande dia chegou!" · lançamento da Pizza de Rabanada</td><td class="n">39 mil</td><td class="n hide">466</td><td class="n">22</td><td class="n">327</td></tr>
+        <tr><td>"Faria de tudo pra ficar trincado até o verão"</td><td class="n">13 mil</td><td class="n hide">73</td><td class="n">12</td><td class="n">25</td></tr>
+        <tr><td>"A pizzaria que você segue vai…" · 1 bilhão (23 h no ar)</td><td class="n">9,3 mil</td><td class="n hide">77</td><td class="n">107</td><td class="n">134</td></tr>
+        <tr><td>"Tem gente que investe na corrida…" (23 h no ar)</td><td class="n">8,9 mil</td><td class="n hide">114</td><td class="n">11</td><td class="n">22</td></tr>
+        <tr><td>Grinch · Pizza de Rabanada</td><td class="n">7 mil</td><td class="n hide">37</td><td class="n">6</td><td class="n">2</td></tr>
+        <tr><td>O Diário da ØLV (Buffett e Caine)</td><td class="n">6,7 mil</td><td class="n hide">37</td><td class="n">8</td><td class="n">2</td></tr>
+        <tr><td>Retrospectiva 2026</td><td class="n">6 mil</td><td class="n hide">54</td><td class="n">16</td><td class="n">17</td></tr>
+      </tbody>
+    </table>
+    <div class="learn">
+      <div class="box"><h4>O que funcionou</h4><ul>
+        <li><b>Desafio com recompensa</b> ("Escondemos R$35") puxou o maior alcance e a maior conversa da semana.</li>
+        <li><b>Lançamento da Rabanada</b> foi o post mais enviado (327): produto da campanha gera compartilhamento.</li>
+        <li><b>Gancho de curiosidade</b> ("1 bilhão") teve 107 comentários e 134 envios em menos de 1 dia.</li>
+      </ul></div>
+      <div class="box"><h4>O que rendeu menos</h4><ul>
+        <li><b>Referência que precisa de explicação</b> (Grinch, Buffett e Caine, Retrospectiva) ficou entre 6 e 7 mil views e quase sem envio.</li>
+        <li><b>Alcance em não seguidores caiu 14%</b> na comparação com a semana anterior.</li>
+        <li><b>Comunicado de Cabo Frio</b> teve alto alcance por ser assunto local; vale acompanhar os comentários.</li>
+      </ul></div>
+      <div class="box"><h4>Pra próxima semana</h4><ul>
+        <li>Mais peças com <b>desafio, enquete ou recompensa</b> pra puxar comentário (Engajado de Natal entra na terça).</li>
+        <li>Rabanada com <b>gancho de envio</b> ("manda pra quem…"), já que é o que mais circula.</li>
+        <li>Cultura pop só com o universo Øliver's dentro, sem precisar explicar a referência.</li>
+      </ul></div>
+    </div>
+  </section>
+<!--/INSIGHTS-->
 </main>
 
-<footer><div class="wrap">Marketing Øliver's · Duda · atualizado em 04/12/2026 · fontes: calendário de dezembro (cs-olivers #243), peças de 07 a 31/12 (#289), agenda do feed (#285), parceiros (#268), criativos da Lapa (#275) e de Piratininga (#253), Natal com a Coca-Cola (#284, regras de 03/12), plano de Piratininga (#229), aniversários (#266), Réveillon Araruama (#160), Zona Sul 360 (#274) e reunião de marketing de 02/12.</div></footer>
+<footer><div class="wrap">Marketing Øliver's · Duda · atualizado em 07/12/2026 · fontes: calendário de dezembro (cs-olivers #243), peças de 07 a 31/12 (#289), agenda do feed (#285), parceiros (#268), criativos da Lapa (#275) e de Piratininga (#253), Natal com a Coca-Cola (#284, regras de 03/12), plano de Piratininga (#229), aniversários (#266), Réveillon Araruama (#160), Zona Sul 360 (#274) e reunião de marketing de 02/12.</div></footer>
 
 <script>
 const CATS={
