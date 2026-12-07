@@ -690,12 +690,14 @@ details.done summary{cursor:pointer;color:var(--muted);font-size:14px;padding:8p
    "when": "A definir",
    "title": "Estático · \"Um pedaço só? Em dezembro?!\" · Pizza de Rabanada",
    "imgs": [],
-   "info": "Encaixado aqui só pra ver o calendário sem lacunas: a peça ainda está em produção com a Julia. A data muda se precisar quando a arte chegar.",
-   "noart": "Arte em produção com a Julia (feed, story e quadrado).",
+   "info": "Peça da Julia, aprovada pela Manu em 07/12. Usar a v2 (Um pedaço só_v2 - Feed e Storie).",
+   "noart": "Feed e stories (v2) feitos pela Julia e aprovados pela Manu (07/12). Miniaturas entram quando os arquivos estiverem no SEVEN7.",
    "cap": "Um pedaço só? Em dezembro?! A Pizza de Rabanada não aceita meio-termo. 🎄\n\nRabanada, doce de leite e canela, só em dezembro. Peça pelo link da bio.\n\n#OliversPizza #PizzaDeRabanada #Rabanada #Natal",
-   "status": "producao",
-   "label": "Em produção · com a Julia · data só pra visualizar",
-   "issue": 264
+   "status": "agendar",
+   "label": "Aprovado pela Manu · pendente agendamento",
+   "issue": 264,
+   "drive": "https://drive.google.com/drive/folders/1MbFDG1IgTQW8OrvEBwU95f5-HFr4cTeB",
+   "driveArte": true
   },
   {
    "day": "19",
@@ -758,12 +760,14 @@ details.done summary{cursor:pointer;color:var(--muted);font-size:14px;padding:8p
    "when": "A definir",
    "title": "Seleção dos 5 sabores",
    "imgs": [],
-   "info": "Encaixado aqui só pra ver o calendário sem lacunas: a peça ainda está em produção com a Julia. A data muda se precisar quando a arte chegar.",
-   "noart": "Arte em produção com a Julia (reajuste).",
+   "info": "Peça da Julia, aprovada pela Manu em 07/12.",
+   "noart": "Carrossel de 6 cards feito pela Julia e aprovado pela Manu (07/12). Miniaturas entram quando os arquivos estiverem no SEVEN7.",
    "cap": "Cinco sabores pra fechar o ano: Golden Aussie, Targaryen, Pizza de Rabanada, Torta de Limão e Best Tasty Ribs. Qual vai ser o seu? 🍕\n\nPeça pelo link da bio.\n\n#OliversPizza #pizza #PizzaLovers #PizzaDeRabanada #AmoPizza",
-   "status": "producao",
-   "label": "Em produção · com a Julia · data só pra visualizar",
-   "issue": 264
+   "status": "agendar",
+   "label": "Aprovado pela Manu · pendente agendamento",
+   "issue": 264,
+   "drive": "https://drive.google.com/drive/folders/18M06gTMVFTEeb0vLdPIllp3mD6d7YAqv",
+   "driveArte": true
   },
   {
    "day": "23",
@@ -901,10 +905,10 @@ details.done summary{cursor:pointer;color:var(--muted);font-size:14px;padding:8p
    "title": "Estático · \"Dívida de pizza\"",
    "imgs": [],
    "info": "Encaixado aqui só pra ver o calendário sem lacunas: a peça ainda está em produção com a Julia. A data muda se precisar quando a arte chegar.",
-   "noart": "Arte em produção com a Julia (reajuste).",
+   "noart": "Feed e stories feitos pela Julia e aprovados pela Manu (07/12). Falta o link certo do Drive (o enviado é o da Seleção de Sabores).",
    "cap": "Tem gente que te deve uma pizza desde o começo do ano. Dezembro é o mês de cobrar. 🍕\n\nMarca aqui quem precisa resolver essa dívida antes do ano acabar.\n\n#OliversPizza #pizza #PizzaLovers #AmoPizza",
-   "status": "producao",
-   "label": "Em produção · com a Julia · data só pra visualizar",
+   "status": "agendar",
+   "label": "Aprovado pela Manu · pendente agendamento",
    "issue": null
   },
   {
@@ -1011,7 +1015,7 @@ details.done summary{cursor:pointer;color:var(--muted);font-size:14px;padding:8p
    "tag": "Não esquecer"
   }
  ],
- "versao": "0712u"
+ "versao": "0712v"
 }</script>
 <script>
 const D = JSON.parse(document.getElementById("dados").textContent);
@@ -1062,7 +1066,7 @@ const bloco = (p, id) => `<div class="post" id="${id}">
   <div class="date"><b>${esc(p.day)}</b><span>${esc(p.wd)} · dez</span><i>${esc(p.when)}</i></div>
   <div class="body">
     <h3>${esc(p.title)}</h3>
-    <div class="row">${pill(p.status, p.label)} ${issueLink(p)} ${p.drive ? `<a class="drive" href="${esc(p.drive)}" target="_blank" rel="noopener">▶ Ver vídeo no Drive</a> <span class="semmus">🔇 Sem música: a trilha em alta entra na hora de subir</span>` : ""}</div>
+    <div class="row">${pill(p.status, p.label)} ${issueLink(p)} ${p.drive ? `<a class="drive" href="${esc(p.drive)}" target="_blank" rel="noopener">${p.driveArte ? "▶ Ver arte no Drive" : "▶ Ver vídeo no Drive"}</a>${p.driveArte ? "" : ` <span class="semmus">🔇 Sem música: a trilha em alta entra na hora de subir</span>`}` : ""}</div>
     ${p.info ? `<p class="info">${p.info}</p>` : ""}
     ${p.imgs && p.imgs.length ? `<div class="strip">${p.imgs.map(([s,a]) => `<img src="${esc(s)}${V}" alt="${esc(a)}" loading="lazy">`).join("")}</div>` : (p.noart ? `<div class="noart">${esc(p.noart)}</div>` : "")}
     ${p.cap ? `<div class="cap" id="cap-${id}">${esc(p.cap)}</div><button class="copy" data-c="cap-${id}" type="button">Copiar legenda</button>` : ""}
