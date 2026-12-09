@@ -141,7 +141,7 @@ details.done summary{cursor:pointer;color:var(--muted);font-size:14px;padding:8p
   <h2 class="sec" id="ideias">Ideias e próximas frentes <small id="ide-n"></small></h2>
   <div class="cards" id="ide"></div>
 
-  <h2 class="sec" id="postados">Postados <small id="post-n"></small></h2>
+  <h2 class="sec" id="postados">Postados e dias que já passaram <small id="post-n"></small></h2>
   <div id="done"></div>
 
   <h2 class="sec" id="mockup">Mockup do feed <small id="mock-n"></small></h2>
@@ -423,18 +423,6 @@ details.done summary{cursor:pointer;color:var(--muted);font-size:14px;padding:8p
   {
    "day": "08",
    "wd": "Ter",
-   "when": "A definir",
-   "title": "Collab · Deborah · Pizza de Rabanada",
-   "status": "producao",
-   "label": "Collab · combinando com a Deborah",
-   "imgs": [],
-   "noart": "Duda está combinando a data com a Deborah.",
-   "info": null,
-   "cap": null
-  },
-  {
-   "day": "08",
-   "wd": "Ter",
    "when": "17h05",
    "title": "Reels · Pizza de Rabanada · \"Já é tradição\" (corte do Otávio)",
    "imgs": [
@@ -493,8 +481,8 @@ details.done summary{cursor:pointer;color:var(--muted);font-size:14px;padding:8p
    "issue": 160
   },
   {
-   "day": "08",
-   "wd": "Ter",
+   "day": "09",
+   "wd": "Qua",
    "when": "Até hoje (qua 09)",
    "title": "Stories · Pizza de Rabanada no rodízio? (enquete)",
    "status": "agendar",
@@ -1175,7 +1163,15 @@ details.done summary{cursor:pointer;color:var(--muted);font-size:14px;padding:8p
    "label": "Agendado no Instagram"
   }
  ],
- "producao": [],
+ "producao": [
+  {
+   "who": "Duda",
+   "when": "data a definir",
+   "title": "Collab · Deborah · Pizza de Rabanada",
+   "note": "Collab da Rabanada com a Deborah (Maricá), combinando a data com ela. Estava no dia 08.",
+   "issue": null
+  }
+ ],
  "ideias": [
   {
    "tag": "Ideia da Duda",
@@ -1214,7 +1210,7 @@ details.done summary{cursor:pointer;color:var(--muted);font-size:14px;padding:8p
   }
  ],
  "destaque": [],
- "versao": "0912b",
+ "versao": "0912c",
  "stories": [
   {
    "title": "Segunda não precisa ser chata",
@@ -1329,9 +1325,11 @@ el("lead").textContent = `Øliver's · painel fixo do feed: o que vai sair, o qu
 
 el("alertas").innerHTML = (D.destaque||[]).map(c => `<div class="alert"><span class="meta">⚠ ${esc(c.tag)} · sem data</span><h4>${esc(c.title)}</h4><p>${esc(c.note)}</p>${issueLink(c)}</div>`).join("");
 
-const futuros = D.posts.filter(p => p.status !== "postado");
-const postados = D.posts.filter(p => p.status === "postado");
-const cont = s => D.posts.filter(p => p.status === s).length;
+const hj0 = new Date(); const HOJE0 = (hj0.getFullYear()===2026 && hj0.getMonth()===11) ? hj0.getDate() : 0;
+const ativo = p => p.status !== "postado" && !(HOJE0 && +p.day < HOJE0);
+const futuros = D.posts.filter(ativo);
+const postados = D.posts.filter(p => !ativo(p));
+const cont = s => futuros.filter(p => p.status === s).length;
 const kp = [
   ["agendado", cont("agendado"), "Agendados", "#agenda"],
   ["agendar", cont("agendar"), "Pendente agendamento", "#agenda"],
@@ -1346,7 +1344,7 @@ const hj = new Date(); const HOJE = (hj.getFullYear()===2026 && hj.getMonth()===
 const SEMIMG = {postado:"✓ Já postado", agendado:"✓ Já agendado", agendar:"Pronto · falta agendar", aprovacao:"Aguardando aprovação", producao:"Em produção", ideia:"Reservado"};
 const porDia = {};
 D.posts.forEach(p => { const n = parseInt(p.day,10); if (!n) return; (porDia[n] = porDia[n] || []).push(p); });
-const ancora = p => p.status === "postado" ? "#postados" : "#p" + futuros.indexOf(p);
+const ancora = p => !ativo(p) ? "#postados" : "#p" + futuros.indexOf(p);
 let cells = `<div class="cell fora"></div>`; let semPost = 0;   // 01/12/2026 é terça
 for (let d = 1; d <= 31; d++) {
   const ps = porDia[d] || []; const passado = HOJE && d < HOJE;
