@@ -3,7 +3,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Mapa 2027 · Øliver's</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=Geist:wght@400;500;600;700&display=swap">
 <style>
 :root{--bg:#0d0b09;--card:#17130f;--line:#2e261d;--gold:#d8b46a;--cream:#f3e6cc;--muted:#a99b85;--f-title:'Baskervville',serif;--f-body:'Geist',system-ui,sans-serif}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--cream);font:16px/1.55 var(--f-body)}
@@ -78,11 +77,61 @@ ul.clean{margin:8px 0 0;padding-left:18px;color:var(--muted)}ul.clean li{margin:
 .mc dt.r{color:var(--gold)}.mc dt.p{color:#c9a36a}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin-top:10px}
 .legend b{color:var(--cream)}
+
+@font-face{font-family:Sinkin;font-weight:400;src:url("fonts/SinkinSans-400Regular.otf")}
+@font-face{font-family:Sinkin;font-weight:600;src:url("fonts/SinkinSans-600SemiBold.otf")}
+@font-face{font-family:Sinkin;font-weight:700;src:url("fonts/SinkinSans-700Bold.otf")}
+@font-face{font-family:Sinkin;font-weight:900;src:url("fonts/SinkinSans-900XBlack.otf")}
+:root{--bg:#0c0b10;--card:#16141c;--line:#2a2633;--gold:#f5c451;--peach:#ffb36b;--mint:#5fd3b5;--sky:#7cc4ff;--lilac:#b9a2ff;--cream:#fbf3e4;--muted:#b4abbd;--f-title:Sinkin,system-ui,sans-serif;--f-body:Sinkin,system-ui,sans-serif}
+html,body{font-size:15px;line-height:1.6;background:radial-gradient(1200px 600px at 85% -10%,#2a1f3d 0,transparent 60%),radial-gradient(900px 500px at -10% 10%,#2b2114 0,transparent 55%),var(--bg)}
+h1{font:900 clamp(46px,8.5vw,104px)/.95 var(--f-title);letter-spacing:-.035em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--peach) 45%,var(--lilac));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker{color:var(--peach)}
+h2{font:900 30px/1.1 var(--f-title);letter-spacing:-.015em;margin-top:78px}
+.wrap>h2:nth-of-type(5n+1) small{color:var(--gold)}.wrap>h2:nth-of-type(5n+2) small{color:var(--peach)}.wrap>h2:nth-of-type(5n+3) small{color:var(--mint)}.wrap>h2:nth-of-type(5n+4) small{color:var(--sky)}.wrap>h2:nth-of-type(5n+5) small{color:var(--lilac)}
+h3{font-family:var(--f-title)}
+.lead{color:var(--muted)}
+.hero{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:30px 0 8px}
+.hero img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:22px;border:2px solid rgba(255,255,255,.06)}
+.hero img:nth-child(1){transform:rotate(-2deg)}.hero img:nth-child(2){transform:translateY(14px) rotate(1.5deg)}.hero img:nth-child(3){transform:rotate(-1deg)}.hero img:nth-child(4){transform:translateY(10px) rotate(2deg)}
+.hl .tr:nth-child(5n+1){--c:var(--gold)}.hl .tr:nth-child(5n+2){--c:var(--peach)}.hl .tr:nth-child(5n+3){--c:var(--mint)}.hl .tr:nth-child(5n+4){--c:var(--sky)}.hl .tr:nth-child(5n+5){--c:var(--lilac)}
+.tr{--c:var(--gold);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 14%,#16141c),#121017 70%);border-radius:24px;overflow:hidden}
+.tr::after{content:"";display:block;clear:both}
+.tr h3{font:900 28px/1.1 var(--f-title);color:var(--c);letter-spacing:-.01em}
+.tr .kicker{color:var(--c)}
+.trimg{float:right;width:250px;height:250px;object-fit:cover;border-radius:18px;margin:0 0 14px 22px;border:2px solid color-mix(in srgb,var(--c) 50%,transparent)}
+.num{background:rgba(0,0,0,.35);border-color:color-mix(in srgb,var(--c,var(--gold)) 25%,transparent);border-radius:16px}
+.num b{font:900 30px/1 var(--f-title);color:var(--c,var(--gold))}
+.do{border-left-color:var(--c,var(--gold))}.do b{color:var(--c,var(--gold))}
+.grid .card.big:nth-child(4n+1){--c:var(--gold)}.grid .card.big:nth-child(4n+2){--c:var(--mint)}.grid .card.big:nth-child(4n+3){--c:var(--peach)}.grid .card.big:nth-child(4n+4){--c:var(--lilac)}
+.card{border-radius:20px}
+.card.big{--c:var(--gold);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,#16141c),#121017);border-color:color-mix(in srgb,var(--c) 45%,transparent)}
+.card .n{font:900 34px/1 var(--f-title);color:var(--c,var(--gold))}
+.card h3{color:var(--cream)}
+.tblwrap{border-radius:20px}
+.jt th{background:linear-gradient(90deg,#2b2114,#241c33);color:var(--peach)}
+.jt td:first-child{color:var(--gold)}
+.mc{--c:var(--gold);border-radius:20px;border-top:5px solid var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 10%,#16141c),#16141c 40%)}
+.mgrid .mc:nth-child(1),.mgrid .mc:nth-child(2){--c:var(--peach)}
+.mgrid .mc:nth-child(3),.mgrid .mc:nth-child(4),.mgrid .mc:nth-child(5){--c:var(--mint)}
+.mgrid .mc:nth-child(6),.mgrid .mc:nth-child(7),.mgrid .mc:nth-child(8){--c:var(--sky)}
+.mgrid .mc:nth-child(9),.mgrid .mc:nth-child(10),.mgrid .mc:nth-child(11){--c:var(--lilac)}
+.mgrid .mc:nth-child(12){--c:var(--gold)}
+.mc h3{font:900 34px/1 var(--f-title);color:var(--c)}
+.mc dt.r{color:var(--c)}.mc dt.p{color:var(--muted)}
+.mc .tag{background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
+.tag{border-radius:99px}
+.idea,.bm .card{border-radius:20px}
+.idea:nth-child(5n+1){border-top:4px solid var(--gold)}.idea:nth-child(5n+2){border-top:4px solid var(--peach)}.idea:nth-child(5n+3){border-top:4px solid var(--mint)}.idea:nth-child(5n+4){border-top:4px solid var(--sky)}.idea:nth-child(5n+5){border-top:4px solid var(--lilac)}
+.idea h3,.bm .card h3{font:900 21px/1.15 var(--f-title)}
+.legend b{color:var(--gold)}
+@media(max-width:700px){.trimg{float:none;width:100%;height:220px;margin:0 0 14px}.hero{grid-template-columns:repeat(2,1fr)}}
 </style></head><body><div class="wrap">
 
 <div class="kicker">Øliver's · planejamento</div>
 <h1>Mapa <em>2027</em></h1>
 <p class="lead">O ano da Øliver's num lugar só: janeiro dia a dia (campanha, produto, collab e ativação), 2027 mês a mês com ideias novas puxadas das tendências, e as tendências e referências que sustentam as ideias. Montado pela Duda pro plano de marketing de 2027 da Manu e do Matheus (atualizado em 11/12/2026).</p><div class="legend"><span><b>★</b> prioridade</span><span>Tudo aqui é <b>proposta</b>: produto, preço, cupom e oferta só depois do ok da Alline e da operação.</span></div>
+<div class="hero"><img src="img/dividir.jpg" alt="Fatias pra dividir"><img src="img/salao.jpg" alt="Casal no salão"><img src="img/flambado.jpg" alt="Pizza doce"><img src="img/fachada.jpg" alt="Fachada da Øliver's à noite"></div>
 
 <h2><small>Janeiro detalhado</small>Dia a dia</h2>
 <p class="lead">A rede recebe o calendário de janeiro entre 20 e 23/12. Os destaques são a inauguração de Piratininga (08/01), a estreia do BBB (11/01), a campanha proteica (18/01) e a edição limitada de verão. Cada ideia traz a tendência que a sustenta.</p>
@@ -105,7 +154,7 @@ ul.clean{margin:8px 0 0;padding-left:18px;color:var(--muted)}ul.clean li{margin:
 <dl><dt>Campanha do mês</dt><dd>10 anos da Øliver&#x27;s: o mês inteiro com a história da década, clientes antigos e equipe.</dd><dt class="r">Ideia nova (tendência)</dt><dd>Retrospectiva emocional (Emotional ROI, TikTok) com nostalgia de 2017 (“2026 is the new 2016”), edição limitada dos 10 anos e merch da águia.</dd><dt class="p">Da história da Øliver's</dt><dd>Em 2026: ticket premiado dos 9 anos e retrospectiva estilo Spotify.</dd></dl></div><div class="mc"><h3>Dez</h3><div class="sub">Natal e Réveillon</div><div><span class="tag">Rabanada (o mês)</span><span class="tag">16 Niterói 4 anos</span><span class="tag">17 Copa 3 anos</span><span class="tag">26 SG 5 anos</span><span class="tag">28 Cabo Frio 6 anos</span><span class="tag">31 Réveillon</span></div>
 <dl><dt>Campanha do mês</dt><dd>Natal com parceiro de bebida e o Réveillon de Araruama 2028.</dd><dt class="r">Ideia nova (tendência)</dt><dd>Rabanada com rodízio desde o primeiro dia e o Clube VIP provando antes de todo mundo.</dd><dt class="p">Da história da Øliver's</dt><dd>Em 2026: Natal + Coca, Christmas Ticket e Réveillon de Araruama.</dd></dl></div></div>
 
-<div class="tr" style="margin-top:22px"><div class="kicker">Ideia doida baseada em tendência</div><h3>Pizza de feijão (com pegada de feijoada)</h3>
+<div class="tr" style="margin-top:22px;--c:var(--mint)"><div class="kicker">Ideia doida baseada em tendência</div><h3>Pizza de feijão (com pegada de feijoada)</h3>
 <p class="why">Edição limitada de inverno (junho ou julho), com prazo pra acabar. Ideia ousada, de propósito: o tipo de sabor que faz as pessoas comentarem “vocês piraram?” e marcarem os amigos. Só sai se a operação topar criar o sabor.</p>
 <div class="nums">
 <div class="num"><b>Feijão</b><span>apontado como a comida do ano, incluindo “pizza beans”</span><i>Pinterest Predicts 2027</i></div>
@@ -124,7 +173,7 @@ ul.clean{margin:8px 0 0;padding-left:18px;color:var(--muted)}ul.clean li{margin:
 <h2><small>Tendências em destaque</small>As 5 apostas pra 2027, com números</h2>
 <div class="hl">
 
-<div class="tr"><h3>Vibe dining</h3><p class="why">O ambiente virou motivo pra escolher onde comer: luz, música, mesa posta, até o banheiro fotogênico. O salão volta a ser programa.</p>
+<div class="tr"><img class="trimg" src="img/salao.jpg" alt=""><h3>Vibe dining</h3><p class="why">O ambiente virou motivo pra escolher onde comer: luz, música, mesa posta, até o banheiro fotogênico. O salão volta a ser programa.</p>
 <div class="nums">
 <div class="num"><b>+1.300%</b><span>nas buscas por "vibe dining"</span><i>Yelp 2027 (set/25 a ago/26)</i></div>
 <div class="num"><b>+27%</b><span>de rodízios no Brasil em 5 anos</span><i>Abrasel</i></div>
@@ -132,7 +181,7 @@ ul.clean{margin:8px 0 0;padding-left:18px;color:var(--muted)}ul.clean li{margin:
 </div>
 <p class="do"><b>Na Øliver's:</b> série de conteúdo de salão (luz, mesa cheia, atendimento) e o rodízio vendido como programa de grupo.</p></div>
 
-<div class="tr"><h3>Mascote e edição limitada</h3><p class="why">Marcas transformam o mascote em personagem e lançam itens por tempo limitado, com merch. É o FOMO que faz o cliente vir agora.</p>
+<div class="tr"><img class="trimg" src="img/aguia.svg" alt="" style="object-fit:contain;padding:34px;background:radial-gradient(circle,#3a2d14,#141018)"><h3>Mascote e edição limitada</h3><p class="why">Marcas transformam o mascote em personagem e lançam itens por tempo limitado, com merch. É o FOMO que faz o cliente vir agora.</p>
 <div class="nums">
 <div class="num"><b>+35%</b><span>nos pedidos de um prato que viraliza, no mês</span><i>iFood + WGSN (set/2026)</i></div>
 <div class="num"><b>+62%</b><span>nas buscas por pop-ups</span><i>Yelp 2027</i></div>
@@ -140,14 +189,14 @@ ul.clean{margin:8px 0 0;padding-left:18px;color:var(--muted)}ul.clean li{margin:
 </div>
 <p class="do"><b>Na Øliver's:</b> a águia vira personagem, com um sabor de edição limitada por temporada (o modelo da Rabanada, em outras épocas do ano).</p></div>
 
-<div class="tr"><h3>Risco à mesa</h3><p class="why">"A Taste of Danger": finalização no fogo, maçarico e flambado na frente do cliente. O prato vira espetáculo e vídeo.</p>
+<div class="tr"><img class="trimg" src="img/flambado.jpg" alt=""><h3>Risco à mesa</h3><p class="why">"A Taste of Danger": finalização no fogo, maçarico e flambado na frente do cliente. O prato vira espetáculo e vídeo.</p>
 <div class="nums">
 <div class="num"><b>Technomic</b><span>uma das tendências globais de restaurante pra 2027</span><i>Technomic 2027 (sem número público)</i></div>
 <div class="num"><b>Banana na Neve</b><span>já é flambada no estilo nevada: o produto existe</span><i>cardápio Øliver's</i></div>
 </div>
 <p class="do"><b>Na Øliver's:</b> Reels do flambado da Banana na Neve com som real, e o flambado no salão como "momento" do rodízio.</p></div>
 
-<div class="tr"><h3>Doce + picante e azedinho</h3><p class="why">"Swicy" (doce com pimenta) segue forte e o azedo ganha espaço ("Tang It"). O paladar do brasileiro está mais complexo.</p>
+<div class="tr"><img class="trimg" src="img/doce-picante.jpg" alt=""><h3>Doce + picante e azedinho</h3><p class="why">"Swicy" (doce com pimenta) segue forte e o azedo ganha espaço ("Tang It"). O paladar do brasileiro está mais complexo.</p>
 <div class="nums">
 <div class="num"><b>62%</b><span>dos consumidores buscam o doce + picante</span><i>Kalsec (dado de 2026)</i></div>
 <div class="num"><b>38% · 36% · 24%</b><span>procuram defumado, agridoce e picante</span><i>iFood + WGSN (set/2026)</i></div>
@@ -155,7 +204,7 @@ ul.clean{margin:8px 0 0;padding-left:18px;color:var(--muted)}ul.clean li{margin:
 </div>
 <p class="do"><b>Na Øliver's:</b> destacar o que já existe com pimenta (Targaryen, Bacon Chilli Pepper, as geleias de pimenta) e levar à Alline a ideia de um sabor sazonal doce + picante.</p></div>
 
-<div class="tr"><h3>Proteína e porção</h3><p class="why">A proteína saiu do nicho fitness, e as canetas emagrecedoras mudaram o pedido: menos sobremesa, porção menor e mais proteína.</p>
+<div class="tr"><img class="trimg" src="img/proteina.jpg" alt=""><h3>Proteína e porção</h3><p class="why">A proteína saiu do nicho fitness, e as canetas emagrecedoras mudaram o pedido: menos sobremesa, porção menor e mais proteína.</p>
 <div class="nums">
 <div class="num"><b>+342%</b><span>nas buscas por restaurante "high protein"</span><i>Yelp 2027</i></div>
 <div class="num"><b>57%</b><span>dos usuários de canetas priorizam proteína, e 2/3 preferem porção menor</span><i>Technomic</i></div>
