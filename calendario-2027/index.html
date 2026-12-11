@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Øliver's · Janeiro e 2027</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=Geist:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#0d0b09;--card:#17130f;--line:#2e261d;--gold:#d8b46a;--cream:#f3e6cc;--muted:#a99b85;--f-title:'Baskervville',serif;--f-body:'Geist',system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--cream);font:16px/1.55 var(--f-body)}
+.wrap{max-width:1080px;margin:0 auto;padding:48px 22px 90px}
+.kicker{font:600 12px var(--f-body);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+h1{font:400 clamp(40px,7vw,76px)/1 var(--f-title);margin:12px 0 18px}
+h1 em{color:var(--gold)}
+h2{font:400 34px/1.1 var(--f-title);margin:64px 0 8px;color:var(--cream)}
+h2 small{display:block;font:600 12px var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+h3{font:600 17px var(--f-body);margin:0 0 6px;color:var(--gold)}
+.lead{font-size:18px;color:var(--muted);max-width:760px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.card .n{font:400 40px/1 var(--f-title);color:var(--gold);margin-bottom:6px}
+.big{background:linear-gradient(135deg,#221a10,#120e0a);border:1px solid #4a3a22}
+.tag{display:inline-block;font:600 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:#2a2116;color:var(--gold);margin:0 6px 6px 0}
+.month{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.month header{display:flex;align-items:baseline;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line);background:#1d1812}
+.month header b{font:400 28px var(--f-title);color:var(--gold)}
+.month header span{color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+td{padding:10px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.d{white-space:nowrap;color:var(--gold);font-weight:600;width:92px}
+td.w{color:var(--cream);width:34%}
+td.i{color:var(--muted)}
+td.c{white-space:nowrap;color:var(--muted);font-size:12.5px;width:120px;text-align:right}
+.star td.w{font-weight:600}
+.star td.d::after{content:" ★"}
+.jan{border-color:#6b5326}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+ul.clean{margin:8px 0 0;padding-left:18px;color:var(--muted)}ul.clean li{margin:4px 0}
+.foot{margin-top:70px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.hl{margin-top:18px;display:grid;gap:16px}
+.tr{background:linear-gradient(135deg,#221a10,#120e0a);border:1px solid #4a3a22;border-radius:16px;padding:22px 22px 18px}
+.tr h3{font:400 30px/1.1 var(--f-title);color:var(--cream);margin:0 0 6px}
+.tr .why{color:var(--muted);margin:0 0 14px;max-width:780px}
+.nums{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-bottom:14px}
+.num{background:#0f0c09;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.num b{display:block;font:400 34px/1 var(--f-title);color:var(--gold)}
+.num span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.num i{display:block;font-size:11px;color:#7d705c;margin-top:6px;font-style:normal}
+.do{font-size:14.5px;color:var(--cream);border-left:3px solid var(--gold);padding-left:12px}
+.do b{color:var(--gold)}
+.ideas{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));margin-top:18px}
+.idea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.idea h3{font:400 24px/1.15 var(--f-title);color:var(--cream);margin:4px 0 8px}
+.idea .meta{font-size:12px;color:var(--gold);letter-spacing:.06em;text-transform:uppercase}
+.idea dl{margin:10px 0 0;font-size:14px}
+.idea dt{color:var(--gold);font-weight:600;margin-top:8px}
+.idea dd{margin:2px 0 0;color:var(--muted)}
+.bm{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:18px}
+.bm .card h3{font:400 24px/1.1 var(--f-title);color:var(--cream)}
+.bm .card ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14px}.bm .card li{margin:5px 0}
+.bm .card li b{color:var(--gold)}
+.lesson{margin-top:10px;font-size:13.5px;color:var(--cream);border-left:3px solid var(--gold);padding-left:10px}
+.src{font-size:12px;color:#7d705c}
+@media(max-width:700px){td.c{display:none}td.w{width:auto}}
+
+.jt{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:14px}
+.jt th{font:600 11px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);text-align:left;padding:10px 12px;border-bottom:1px solid #4a3a22;background:#1d1812;position:sticky;top:0}
+.jt td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted)}
+.jt td:first-child{white-space:nowrap;color:var(--gold);font-weight:600}
+.jt td:nth-child(2){color:var(--cream);font-weight:600;min-width:150px}
+.jt tr.star td:nth-child(2)::after{content:" ★";color:var(--gold)}
+.tblwrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.mgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));margin-top:18px}
+.mc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.mc h3{font:400 30px/1 var(--f-title);color:var(--gold);margin:0 0 4px}
+.mc .sub{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.mc dl{margin:0;font-size:14px}.mc dt{color:var(--cream);font-weight:600;margin-top:10px}.mc dd{margin:3px 0 0;color:var(--muted)}
+.mc dt.r{color:var(--gold)}.mc dt.p{color:#c9a36a}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin-top:10px}
+.legend b{color:var(--cream)}
+</style></head><body><div class="wrap">
+<div class="kicker">Øliver's · calendário</div>
+<h1>Janeiro e <em>2027</em></h1>
+<p class="lead">Janeiro dia a dia, com campanha, produto, collab e ativação de cada data, e o resumo de 2027 mês a mês. As ideias partem das campanhas que a Øliver's fez em 2026, repaginadas, e das datas que ficaram de fora. Montado pela Duda pro plano de marketing de 2027 da Manu e do Matheus (11/12/2026).</p>
+<div class="legend"><span><b>★</b> prioridade</span><span>Tudo aqui é <b>proposta</b>: produto, preço, cupom e oferta só depois do ok da Alline e da operação.</span></div>
+
+<h2><small>Janeiro detalhado</small>Dia a dia</h2>
+<p class="lead">A rede recebe o calendário de janeiro entre 20 e 23/12. Os destaques são a inauguração de Piratininga (08/01), o verão na Região dos Lagos e a estreia do BBB (11/01).</p>
+<div class="tblwrap"><table class="jt"><thead><tr><th>Data</th><th>O que é</th><th>Campanha</th><th>Produto</th><th>Collab</th><th>Ativação</th><th>Canal</th></tr></thead><tbody><tr class='star'><td>01 sex</td><td>Ano Novo + último dia da Rabanada no rodízio</td><td>“Dia 1 é dia de pizza” e o Reels “Welcome 2027”, com a virada de Araruama</td><td>Pizza de Rabanada (último dia antes de voltar em dezembro)</td><td>Influs que foram ao Réveillon de Araruama repostam a cobertura</td><td>Delivery pra quem acordou da virada</td><td>feed · stories · tráfego</td></tr><tr class=''><td>02 a 03</td><td>Primeiro fim de semana do ano</td><td>Meme “a dieta começa segunda (de 2027)”</td><td>Clássicos salgados (sem Rabanada)</td><td>—</td><td>Stories de print, no formato do Bingo do domingo</td><td>stories</td></tr><tr class='star'><td>02 a 07</td><td>Contagem regressiva de Piratininga</td><td>“Piratininga vem aí”: bastidor diário da loja nova (montagem, equipe, forno)</td><td>Cardápio da loja nova</td><td>Parceiros e comércios da Região Oceânica convidados pra abertura</td><td>Giveaway de inauguração (#251)</td><td>stories · Reels · tráfego local</td></tr><tr class=''><td>04 seg</td><td>Volta à rotina</td><td>“Meta 2027 sem largar a pizza”: abertura da campanha proteica</td><td>Sabores com mais proteína (gramas validadas antes de publicar)</td><td>Academias e coworkings da Zona Sul (B2B de Copacabana, #290)</td><td>Parceria B2B com voucher pros alunos (oferta com ok da Alline)</td><td>Reels · carrossel</td></tr><tr class=''><td>06 qua</td><td>Dia de Reis</td><td>Meme “desmontou a árvore? Monta a pizza”</td><td>—</td><td>—</td><td>—</td><td>stories</td></tr><tr class='star'><td>08 sex</td><td>Inauguração de Piratininga + Big Day do BBB</td><td>Inauguração: cobertura ao vivo da abertura</td><td>Rodízio e à la carte da loja nova</td><td>Influs de Niterói e da Região Oceânica na abertura</td><td>Cobertura ao vivo + Reels da abertura + giveaway</td><td>todos os canais</td></tr><tr class='star'><td>11 seg</td><td>Estreia do BBB 27</td><td>Série “Pizza do paredão”: toda noite de eliminação, a pizza da noite (sem logo nem marca do programa)</td><td>Um sabor por semana</td><td>Um perfil que comenta reality (a mapear)</td><td>Enquete nos stories “quem sai?” e Engajado do Mês com tema de reality</td><td>feed · stories</td></tr><tr class='star'><td>12 ter</td><td>1 ano dos Sabores Novos + Milkshake</td><td>Repaginada de 2026: lançamento de verão 2027</td><td>Lançamentos de 2027 definidos pela operação (a confirmar quais e quando)</td><td>Parceiros fixos gravando UGC dos lançamentos</td><td>Degustação no rodízio na semana do lançamento</td><td>todos os canais</td></tr><tr class=''><td>meados</td><td>Festival de verão em Cabo Frio</td><td>Repetir a parceria de mídia de 2026 (totens no evento), se a data do festival sair</td><td>—</td><td>Parceira de mídia do evento</td><td>Totens com a marca + cupom do evento (com ok da Alline)</td><td>evento · tráfego local</td></tr><tr class=''><td>20 qua</td><td>São Sebastião (feriado no Rio) + Dia do Queijo (a confirmar)</td><td>“Batalha do Queijo”: repaginada da Batalha da Catupiry</td><td>Sabores com mais queijo (BTTR campeã, 4 Queijos)</td><td>—</td><td>Votação nos stories; Copa e Lapa com delivery de feriado</td><td>feed · stories · tráfego</td></tr><tr class='star'><td>o mês</td><td>Verão na Região dos Lagos</td><td>Campanha Verão 2027: estética leve, praia + pizza, rodízio pós-praia</td><td>Pizzas doces e Banana na Neve (chocolate branco flambado no estilo nevada) como “risco à mesa”</td><td>Influs de verão de Cabo Frio e Araruama</td><td>Take away pós-praia em Cabo Frio e Araruama</td><td>feed · tráfego local</td></tr><tr class=''><td>o mês</td><td>OLV Sushi em operação</td><td>Apresentação da OLV Sushi depois do lançamento no Réveillon (#283)</td><td>Cardápio da OLV Sushi</td><td>—</td><td>—</td><td>feed · stories</td></tr><tr class=''><td>o mês</td><td>Mutirão de avaliações em Itaipuaçu</td><td>Pedido de avaliação no Google</td><td>—</td><td>—</td><td>QR na caixa e mensagem pós-pedido</td><td>CRM · loja</td></tr><tr class=''><td>o mês</td><td>Canal de parceiros no WhatsApp</td><td>Lançar o canal de transmissão onde só a Øliver&#x27;s fala, pra disparar as campanhas pra todos os parceiros de uma vez</td><td>—</td><td>Toda a base de parceiros</td><td>—</td><td>WhatsApp</td></tr><tr class=''><td>25 a 31</td><td>Esquenta do CarnavØL 2027</td><td>Teaser do Carnaval (05 a 10/02) e abertura do Bolão das Campeãs</td><td>—</td><td>—</td><td>Bolão nos comentários (regras curtas)</td><td>feed · stories</td></tr></tbody></table></div>
+<p class="note">Lançamentos de 2027: pelo fluxo da Heads de 15/09/2026, a operação define os produtos novos do ano. Falta confirmar quais entram em janeiro.</p>
+
+<h2><small>2027 mês a mês</small>O ano em 12 campanhas</h2>
+<p class="lead">Em cada mês: as datas que valem pra marca, a campanha proposta, o que repetir de 2026 melhorado e o que ficou planejado em 2026 sem registro de execução.</p>
+<div class="mgrid"><div class="mc"><h3>Jan</h3><div class="sub">Verão, Piratininga e reality</div><div><span class="tag">01 Ano Novo</span><span class="tag">08 Inauguração de Piratininga</span><span class="tag">11 Estreia do BBB 27</span><span class="tag">20 São Sebastião</span></div>
+<dl><dt>Campanha do mês</dt><dd>Verão + Piratininga: a loja nova abre o ano, e o verão da Região dos Lagos sustenta o mês.</dd><dt class="r">2026 repaginada</dt><dd>Sabores Novos + Milkshake (12/01) vira o lançamento de verão 2027. Campanha Verão e festival de Cabo Frio, de novo.</dd><dt class="p">Ficou de fora em 2026</dt><dd>Volta às aulas e universidades (planejado em 2026, sem registro de execução).</dd></dl></div><div class="mc"><h3>Fev</h3><div class="sub">CarnavØL</div><div><span class="tag">05 a 10 Carnaval</span><span class="tag">06 Aniversário de Araruama (a confirmar)</span><span class="tag">07 União de Maricá abre o Especial</span><span class="tag">09 Dia Mundial da Pizza (na terça de Carnaval)</span></div>
+<dl><dt>Campanha do mês</dt><dd>CarnavØL 2027: a Øliver&#x27;s como pit stop do bloco, com um “bloco” temático por dia e delivery pós-folia.</dd><dt class="r">2026 repaginada</dt><dd>CarnavØL e Bolão das Campeãs (2026), agora com regra mais curta. Dia da Nutella vira o dia do doce flambado.</dd><dt class="p">Ficou de fora em 2026</dt><dd>Dia Mundial da Pizza (09/02): data da categoria que não aparece nos registros de 2026.</dd></dl></div><div class="mc"><h3>Mar</h3><div class="sub">Rio, mulheres e Páscoa</div><div><span class="tag">01 Rio 462 anos</span><span class="tag">08 Dia da Mulher</span><span class="tag">14 Pi Day</span><span class="tag">15 Dia do Consumidor</span><span class="tag">28 Páscoa</span></div>
+<dl><dt>Campanha do mês</dt><dd>Mês do orgulho carioca (Copa e Lapa) e da Páscoa com as pizzas doces.</dd><dt class="r">2026 repaginada</dt><dd>Volta às aulas, agora executada: universidades de Niterói e SG.</dd><dt class="p">Ficou de fora em 2026</dt><dd>Dia da Mulher com as mulheres da equipe, Dia do DJ (história do fundador, a confirmar com o Matheus) e linha fitness em março: estavam no plano de 2026 sem registro de execução.</dd></dl></div><div class="mc"><h3>Abr</h3><div class="sub">Feriadões</div><div><span class="tag">01 Dia da Mentira</span><span class="tag">13 Dia do Beijo</span><span class="tag">21 Tiradentes + final do BBB (a confirmar)</span><span class="tag">23 a 25 São Jorge</span></div>
+<dl><dt>Campanha do mês</dt><dd>Fim da série “Pizza do paredão” com a pizza da final, e feriadões fortes no delivery e na Região dos Lagos.</dd><dt class="r">2026 repaginada</dt><dd>—</dd><dt class="p">Ficou de fora em 2026</dt><dd>Dia da Mentira com um “sabor mentira” (meme).</dd></dl></div><div class="mc"><h3>Mai</h3><div class="sub">Mães e cidades</div><div><span class="tag">01 Aniversário de Itaipuaçu</span><span class="tag">04 Star Wars Day</span><span class="tag">09 Dia das Mães</span><span class="tag">25 Orgulho Nerd</span><span class="tag">26 Maricá</span><span class="tag">27 a 30 Corpus Christi</span></div>
+<dl><dt>Campanha do mês</dt><dd>Dia das Mães, o maior dia de salão: reservas e atendimento como âncora.</dd><dt class="r">2026 repaginada</dt><dd>Cardápio nerd (Targaryen, BTTR e cia.) no Star Wars Day e no Orgulho Nerd, sem personagem oficial.</dd><dt class="p">Ficou de fora em 2026</dt><dd>Aniversário de Itaipuaçu com a equipe da loja.</dd></dl></div><div class="mc"><h3>Jun</h3><div class="sub">Namorados e Copa Feminina</div><div><span class="tag">12 Dia dos Namorados</span><span class="tag">18 Dia do Sushi</span><span class="tag">24 Abertura da Copa Feminina (Brasil no Maracanã)</span><span class="tag">festas juninas</span></div>
+<dl><dt>Campanha do mês</dt><dd>Copa Feminina no Rio: “noite de jogo” no salão e combo de jogo no delivery (sem marca da FIFA).</dd><dt class="r">2026 repaginada</dt><dd>Combos de Copa com a Coca (Copa masculina de 2026) viram combos da Copa Feminina. Dia dos Namorados repaginado (pizza a dois).</dd><dt class="p">Ficou de fora em 2026</dt><dd>Dia do Sushi como data própria da OLV Sushi.</dd></dl></div><div class="mc"><h3>Jul</h3><div class="sub">Dia da Pizza</div><div><span class="tag">07 Dia do Chocolate</span><span class="tag">10 Dia da Pizza</span><span class="tag">20 Dia do Amigo</span><span class="tag">25 Final da Copa Feminina</span><span class="tag">27 Dia do Motociclista</span></div>
+<dl><dt>Campanha do mês</dt><dd>Dia da Pizza (sábado, em plena Copa): a maior campanha do semestre.</dd><dt class="r">2026 repaginada</dt><dd>Batalha de sabores (formato da Batalha da Catupiry) como esquenta do Dia da Pizza.</dd><dt class="p">Ficou de fora em 2026</dt><dd>Dia do Motociclista: homenagem aos entregadores, com gente de verdade.</dd></dl></div><div class="mc"><h3>Ago</h3><div class="sub">Pais e atendimento</div><div><span class="tag">02 Aniversário de Araruama</span><span class="tag">08 Dia dos Pais</span><span class="tag">11 Dia do Garçom</span></div>
+<dl><dt>Campanha do mês</dt><dd>Mês dos Pais e Dia do Garçom: o atendimento, nossa âncora, como protagonista.</dd><dt class="r">2026 repaginada</dt><dd>Mês dos Pais (2026) e Torta de Limão (edição limitada de agosto) voltam, com o modelo de edição limitada.</dd><dt class="p">Ficou de fora em 2026</dt><dd>Dia do Garçom (11/08): a data que mais combina com “Vamos surpreender e encantar você”.</dd></dl></div><div class="mc"><h3>Set</h3><div class="sub">Cliente</div><div><span class="tag">15 Dia do Cliente</span><span class="tag">22 Aniversário de São Gonçalo</span><span class="tag">26 Alcântara 3 anos</span><span class="tag">27 Cosme e Damião</span></div>
+<dl><dt>Campanha do mês</dt><dd>Semana do Cliente: surpresas no salão e no delivery.</dd><dt class="r">2026 repaginada</dt><dd>Semana do Cliente (2026), parceria com filme (Coyote, Looney Tunes) e ativação de evento (Copa Rio de vôlei), se o parceiro fechar a tempo.</dd><dt class="p">Ficou de fora em 2026</dt><dd>Cosme e Damião com as pizzas doces (tradição carioca).</dd></dl></div><div class="mc"><h3>Out</h3><div class="sub">Filme e família</div><div><span class="tag">01 The Batman II (EUA)</span><span class="tag">12 Dia das Crianças</span><span class="tag">31 Halloween</span></div>
+<dl><dt>Campanha do mês</dt><dd>Parceria de filme do semestre (o modelo da Gatola da Cartola), fechada com 30 a 40 dias de antecedência.</dd><dt class="r">2026 repaginada</dt><dd>Gatola da Cartola (2026) vira o molde de parceria com filme.</dd><dt class="p">Ficou de fora em 2026</dt><dd>Halloween com a equipe fantasiada e esquenta dos 10 anos. Dia das Crianças sem criança em peça: “a criança que mora em você”.</dd></dl></div><div class="mc"><h3>Nov</h3><div class="sub">Øliver&#x27;s 10 anos</div><div><span class="tag">01 Øliver&#x27;s 10 anos</span><span class="tag">13 Cabo Frio (cidade)</span><span class="tag">22 Niterói (cidade)</span><span class="tag">26 Black Friday</span></div>
+<dl><dt>Campanha do mês</dt><dd>10 anos da Øliver&#x27;s: o mês inteiro com a história da década, clientes de longa data, equipe e as 10 pizzas marcantes.</dd><dt class="r">2026 repaginada</dt><dd>Ticket premiado do aniversário de 9 anos, agora na versão dos 10 anos. Black Friday sem a palavra “desconto”.</dd><dt class="p">Ficou de fora em 2026</dt><dd>Retrospectiva emocional dos 10 anos, no lugar da retrospectiva estilo Spotify de 2026.</dd></dl></div><div class="mc"><h3>Dez</h3><div class="sub">Natal e Réveillon</div><div><span class="tag">Rabanada (o mês)</span><span class="tag">16 Niterói 4 anos</span><span class="tag">17 Copa 3 anos</span><span class="tag">26 SG 5 anos</span><span class="tag">28 Cabo Frio 6 anos</span><span class="tag">31 Réveillon</span></div>
+<dl><dt>Campanha do mês</dt><dd>Natal com parceiro de bebida (o modelo da Coca) e Réveillon de Araruama 2028.</dd><dt class="r">2026 repaginada</dt><dd>Pizza de Rabanada com rodízio desde o primeiro dia, Christmas Ticket e Réveillon com vendas abertas mais cedo.</dd><dt class="p">Ficou de fora em 2026</dt><dd>Vingadores: Guerras Secretas (16/12) no mesmo dia do aniversário de Niterói.</dd></dl></div></div>
+
+<h2><small>Os 4 marcos de 2027</small>Onde a marca aposta alto</h2>
+<div class="grid">
+ <div class="card big"><div class="n">08/01</div><h3>Inauguração de Piratininga</h3><p>Abre o ano com um acontecimento real na Região Oceânica de Niterói.</p></div>
+ <div class="card big"><div class="n">24/06 a 25/07</div><h3>Copa Feminina no Rio</h3><p>Abertura com o Brasil e final no Maracanã: um mês de “noite de jogo”.</p></div>
+ <div class="card big"><div class="n">10/07</div><h3>Dia da Pizza</h3><p>Sábado, em plena Copa: a maior campanha do semestre.</p></div>
+ <div class="card big"><div class="n">01/11</div><h3>Øliver's 10 anos</h3><p>O maior marco da história da marca, com o mês inteiro de campanha.</p></div>
+</div>
+
+<h2><small>Pra decidir</small>Perguntas abertas</h2>
+<ul class="clean">
+<li>Quais produtos novos entram em janeiro, e em que data (operação)?</li>
+<li>O festival de verão de Cabo Frio vai acontecer em 2027, e em que data?</li>
+<li>Campanha proteica: janeiro (“meta 2027”) ou pós-Carnaval?</li>
+<li>Qual parceiro de filme e de bebida para o 1º semestre (fechar com 30 a 40 dias de antecedência)?</li>
+<li>Feriados municipais (SG em 10/01, Araruama em 06/02 e 20/01): confirmar nos decretos.</li>
+</ul>
+<p class="foot">Base: Mapa 2027 (<a href="../mapa-2027/" style="color:var(--gold)">ver o mapa completo, com tendências e benchmark</a>), planejamento de campanhas 2026 da Øliver's e cards do GitHub (cs-olivers). Datas de filmes são as previstas nos EUA. Atualizado em 11/12/2026.</p>
+</div></body></html>
