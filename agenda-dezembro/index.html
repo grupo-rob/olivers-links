@@ -1764,7 +1764,7 @@ details.done summary{cursor:pointer;color:var(--muted);font-size:14px;padding:8p
   }
  ],
  "destaque": [],
- "versao": "1712a",
+ "versao": "1712b",
  "stories": [
   {
    "title": "Segunda não precisa ser chata",
@@ -1881,7 +1881,8 @@ el("alertas").innerHTML = (D.destaque||[]).map(c => `<div class="alert"><span cl
 
 const hj0 = new Date(); const HOJE0 = (hj0.getFullYear()===2026 && hj0.getMonth()===11) ? hj0.getDate() : 0;
 const ativo = p => p.status !== "postado" && !(HOJE0 && +p.day < HOJE0);
-const futuros = D.posts.filter(ativo);
+const diaN = p => parseInt(p.day,10) || 99;
+const futuros = D.posts.filter(ativo).map((p,i)=>[p,i]).sort((a,b)=>diaN(a[0])-diaN(b[0])||a[1]-b[1]).map(x=>x[0]);
 const postados = D.posts.filter(p => !ativo(p));
 const cont = s => futuros.filter(p => p.status === s).length;
 const kp = [
